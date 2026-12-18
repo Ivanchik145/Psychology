@@ -1,0 +1,207 @@
+:root {
+  --bg: #0f0f14;
+  --card: #1a1a21;
+  --card2: #22222b;
+  --text: #ececf1;
+  --muted: #9a9aa5;
+  --accent: #e0b04a;
+  --accent-hover: #f0c25e;
+  --border: #2e2e38;
+  --danger-bg: #3a1d1d;
+  --danger-border: #a03a3a;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background:
+    radial-gradient(1000px 500px at 15% -10%, #23232e 0%, transparent 60%),
+    radial-gradient(800px 400px at 100% 110%, #1c1a2e 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.container { max-width: 860px; margin: 0 auto; padding: 20px; }
+
+/* Приветственная страница */
+#welcome {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+}
+.hero {
+  width: 100%;
+  max-width: 780px;
+  background: linear-gradient(140deg, #1d1d26 0%, #262632 55%, #2a2333 100%);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 56px 48px;
+}
+.brand {
+  display: inline-block;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(224, 176, 74, 0.4);
+  border-radius: 999px;
+  padding: 6px 16px;
+  margin-bottom: 22px;
+}
+.hero h1 { font-size: 3rem; line-height: 1.15; margin-bottom: 16px; }
+.lead { color: var(--muted); font-size: 1.1rem; max-width: 540px; margin-bottom: 20px; }
+.hero-points { margin: 0 0 28px 18px; color: var(--muted); }
+.hero-points li { margin-bottom: 6px; }
+.hero-points li::marker { color: var(--accent); }
+.organizer { margin-top: 22px; color: var(--muted); font-size: 0.95rem; text-align: center; }
+
+h1, h2, h3 { margin-bottom: 12px; }
+h1 { font-size: 2rem; }
+
+section { display: none; animation: fadeIn 0.4s ease; padding: 30px 0; }
+section.active { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.btn {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #14141a;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.btn-lg { padding: 14px 40px; font-size: 1.05rem; }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+
+.form-group { margin-bottom: 16px; }
+label { display: block; margin-bottom: 6px; font-weight: 500; }
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card2);
+  color: var(--text);
+}
+input:focus { outline: none; border-color: var(--accent); }
+.switch-line { margin-top: 16px; color: var(--muted); }
+.switch-line .btn { padding: 6px 14px; }
+
+/* Тест */
+.question-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 26px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  margin-top: 20px;
+}
+.score-bar {
+  height: 8px;
+  background: var(--card2);
+  border-radius: 4px;
+  margin: 20px 0 0;
+  overflow: hidden;
+}
+.score-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s; }
+
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  background: var(--card2);
+  transition: border-color 0.15s;
+}
+.options label:hover { border-color: var(--accent); }
+.options input { width: auto; }
+.options input:checked + span { color: var(--accent); font-weight: 700; }
+.option-selected { border-color: var(--accent); }
+
+.controls { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+
+/* Результаты */
+.result-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 34px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.recommendation {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-left: 5px solid var(--danger-border);
+  border-radius: 10px;
+  text-align: left;
+}
+
+/* Профиль и админка */
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { border: 1px solid var(--border); padding: 10px; text-align: left; }
+th { background: var(--card2); }
+
+.admin-list { max-height: 420px; overflow-y: auto; margin: 16px 0; }
+.user-row {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+.muted { color: var(--muted); }
+
+footer { text-align: center; padding: 30px 0; color: var(--muted); font-size: 0.9rem; }
+
+@media (max-width: 640px) {
+  .hero { padding: 36px 24px; }
+  .hero h1 { font-size: 2.2rem; }
+}
+/* Плашка состояния (в профиле и админке) */
+.status-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.status-badge.success { background: #123524; color: #4ade80; border: 1px solid #14532d; }
+.status-badge.warning { background: #3a2d10; color: #fbbf24; border: 1px solid #713f12; }
+.status-badge.danger  { background: #3a1414; color: #f87171; border: 1px solid #7f1d1d; }
+.status-badge.cell { margin-top: 0; display: inline-block; }
